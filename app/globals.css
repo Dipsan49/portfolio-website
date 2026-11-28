@@ -554,33 +554,34 @@ summary:focus-visible {
   transform: rotate(-5deg);
   box-shadow: 0 4px 15px #0003;
 }
-.bank-visual {
+.trace-visual {
+  display: block;
   background: #dad7ec;
 }
-.bank-orbits {
+.trace-orbits {
   position: absolute;
   inset: 40px 0 60px;
   display: grid;
   place-items: center;
 }
-.bank-orbits > div {
+.trace-orbits > div {
   position: absolute;
   border: 1px solid #73708f44;
   border-radius: 50%;
   width: 175px;
   height: 175px;
 }
-.bank-orbits > div:nth-child(2) {
+.trace-orbits > div:nth-child(2) {
   width: 220px;
   height: 95px;
   transform: rotate(-28deg);
 }
-.bank-orbits > svg {
+.trace-orbits > svg {
   background: #dad7ec;
   padding: 10px;
   box-sizing: content-box;
 }
-.bank-caption {
+.trace-caption {
   position: absolute;
   bottom: 35px;
   left: 30px;
@@ -589,7 +590,7 @@ summary:focus-visible {
   line-height: 1;
   letter-spacing: -1px;
 }
-.bank-caption em {
+.trace-caption em {
   font-family: Georgia, serif;
 }
 .project-info {
@@ -1370,17 +1371,17 @@ summary::-webkit-details-marker {
     left: -65px;
     top: 90px;
   }
-  .bank-caption {
+  .trace-caption {
     font-size: 34px;
   }
-  .bank-orbits {
+  .trace-orbits {
     inset: 40px 0 75px;
   }
-  .bank-orbits > div {
+  .trace-orbits > div {
     width: 200px;
     height: 200px;
   }
-  .bank-orbits > div:nth-child(2) {
+  .trace-orbits > div:nth-child(2) {
     width: 265px;
     height: 110px;
   }

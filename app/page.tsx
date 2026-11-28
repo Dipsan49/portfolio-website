@@ -16,7 +16,7 @@ import {
   Check,
   Copy,
   Sparkles,
-  ShieldCheck,
+  Workflow,
   MapPin,
 } from "lucide-react";
 import {
@@ -163,7 +163,7 @@ function NeuralGraphic() {
   );
 }
 
-function ProjectVisual({ index }: { index: number }) {
+function ProjectVisual({ index, traceHref }: { index: number; traceHref?: string }) {
   if (index === 0)
     return (
       <div className="project-visual tone-visual" aria-hidden="true">
@@ -213,18 +213,24 @@ function ProjectVisual({ index }: { index: number }) {
       </div>
     );
   return (
-    <div className="project-visual bank-visual" aria-hidden="true">
-      <div className="bank-orbits">
+    <a
+      className="project-visual trace-visual"
+      href={traceHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View the four-agent complaint trace in LangSmith (opens in a new tab)"
+    >
+      <div className="trace-orbits" aria-hidden="true">
         <div />
         <div />
-        <ShieldCheck size={52} strokeWidth={1} />
+        <Workflow size={52} strokeWidth={1} />
       </div>
-      <div className="bank-caption">
-        Context-aware.
+      <div className="trace-caption">
+        View the
         <br />
-        <em>Security-first.</em>
+        <em>LangSmith trace</em> <ArrowUpRight size={18} />
       </div>
-    </div>
+    </a>
   );
 }
 
@@ -397,7 +403,7 @@ export default function Portfolio() {
           <div className="project-grid">
             {projects.map((project, i) => (
               <article key={project.title} className="project-card">
-                <ProjectVisual index={i} />
+                <ProjectVisual index={i} traceHref={project.traceHref} />
                 <div className="project-info">
                   <h3>
                     {project.href ? (

@@ -119,14 +119,16 @@ export const projects = [
     ],
   },
   {
-    title: "SecureBank AI Chatbot",
+    title: "Telco Complaint Assistant",
+    href: "https://github.com/Dipsan49/Multi-agent-Telco-Complaint-Assistant",
+    traceHref: "https://apac.smith.langchain.com/public/38b7d1a8-fce5-4395-bb8b-4349068161fb/r",
     description:
-      "Cloud-native banking chatbot on Google Cloud Platform with contextual accuracy and integrated security measures against adversarial inputs.",
-    tech: ["GCP", "Model Armour", "Python", "Cloud Functions"],
+      "I built four Python agents to investigate telco complaints. They classify the request, check the customer’s account, retrieve the relevant policy and explain the decision.",
+    tech: ["Python", "OpenRouter", "Jev 1.13", "Gemini 2.5 Flash-Lite", "Pinecone", "LangSmith"],
     highlights: [
-      "Secure, contextual query handling",
-      "Protection against prompt injection",
-      "Full-stack cloud deployment",
+      "I used Bitext examples to classify complaints and the IBM Telco dataset to check account details. In the sample billing dispute, the agents flagged the invoice and payment records needed to verify a duplicate charge.",
+      "I indexed the telecommunications complaints handling standard and ACMA guidance in Pinecone so proposed actions cite the passages that support them.",
+      "I instrumented each handoff in LangSmith. The public trace shows all four agents’ inputs and outputs, the model calls, the policy search and the final customer response.",
     ],
   },
 ];
