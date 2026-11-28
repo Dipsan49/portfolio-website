@@ -4,11 +4,6 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   ArrowDown,
-  GitBranch,
-  Layers,
-  Search,
-  BookOpen,
-  ListChecks,
   Plus,
   Minus,
   Github,
@@ -67,30 +62,6 @@ function ResponsibilityList({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-const traceSteps = [
-  { label: "Complaint intake", Icon: Layers },
-  { label: "Account investigation", Icon: Search },
-  { label: "Policy retrieval", Icon: BookOpen },
-  { label: "Final decision", Icon: ListChecks },
-];
-
-function FeaturedTrace() {
-  const project = projects.find((item) => item.traceHref);
-  if (!project) return null;
-  return (
-    <aside className="featured-trace" aria-label="Featured project">
-      <div className="trace-heading"><GitBranch size={16} /> Featured project</div>
-      <h2>{project.title}</h2>
-      <ol className="trace-tree">
-        {traceSteps.map(({ label, Icon }) => <li key={label}><Icon size={15} aria-hidden="true" />{label}</li>)}
-      </ol>
-      <a href={project.traceHref} target="_blank" rel="noopener noreferrer">
-        Explore the LangSmith trace <ArrowUpRight size={16} />
-      </a>
-    </aside>
   );
 }
 
@@ -223,14 +194,13 @@ export default function Portfolio() {
         <section className="hero wrap" aria-labelledby="profile-name">
           <div className="hero-copy">
             <div className="hero-meta"><span>AI Engineer</span><span>Melbourne, Australia</span></div>
-            <h1 id="profile-name">Dipsan<br />Bhattarai</h1>
-            <p>I build AI systems for retrieval, language modelling and multi-agent workflows. At PowerPlus Energy, I’m building an assistant that helps people navigate a 1,000-page battery installation manual.</p>
+            <h1 id="profile-name">Dipsan Bhattarai</h1>
+            <p>I build AI systems for retrieval, language modelling and multi-agent workflows. I’m currently an AI Development Intern at PowerPlus Energy.</p>
             <div className="hero-actions">
               <a href="#experience" className="primary-action">View experience <ArrowDown size={16} /></a>
               <a href="https://linkedin.com/in/dipsanbhattarai" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
             </div>
           </div>
-          <FeaturedTrace />
         </section>
         <section id="experience" className="experience-section">
           <div className="wrap section">
