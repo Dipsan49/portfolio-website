@@ -4,6 +4,11 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   ArrowDown,
+  GitBranch,
+  Layers,
+  Search,
+  BookOpen,
+  ListChecks,
   Plus,
   Minus,
   Github,
@@ -30,8 +35,8 @@ import {
 const links = [
   ["Experience", "experience"],
   ["Projects", "projects"],
-  ["About", "about"],
   ["Toolkit", "skills"],
+  ["Education", "education"],
   ["Volunteering", "volunteering"],
 ];
 
@@ -49,28 +54,8 @@ const experienceGroups = experiences.reduce<
   return groups;
 }, []);
 
-function SectionHeading({
-  number,
-  label,
-  title,
-  text,
-}: {
-  number: string;
-  label: string;
-  title: string;
-  text?: string;
-}) {
-  return (
-    <div className="section-heading">
-      <div className="eyebrow">
-        <span>{number}</span> / {label}
-      </div>
-      <div>
-        <h2>{title}</h2>
-        {text && <p>{text}</p>}
-      </div>
-    </div>
-  );
+function SectionHeading({ title }: { title: string }) {
+  return <h2 className="section-title">{title}</h2>;
 }
 
 function ResponsibilityList({ items }: { items: string[] }) {
@@ -78,9 +63,6 @@ function ResponsibilityList({ items }: { items: string[] }) {
     <ul className="responsibility-list">
       {items.map((item) => (
         <li key={item}>
-          <span className="responsibility-marker" aria-hidden="true">
-            <ArrowUpRight size={13} />
-          </span>
           <span>{item}</span>
         </li>
       ))}
@@ -88,78 +70,27 @@ function ResponsibilityList({ items }: { items: string[] }) {
   );
 }
 
-function NeuralGraphic() {
-  const nodes = Array.from({ length: 54 }, (_, i) => {
-    const angle = i * 2.399963;
-    const radius = 22 + Math.sqrt(i / 54) * 147;
-    return {
-      x: Number((220 + Math.cos(angle) * radius).toFixed(3)),
-      y: Number((220 + Math.sin(angle) * radius).toFixed(3)),
-    };
-  });
+const traceSteps = [
+  { label: "Complaint intake", Icon: Layers },
+  { label: "Account investigation", Icon: Search },
+  { label: "Policy retrieval", Icon: BookOpen },
+  { label: "Final decision", Icon: ListChecks },
+];
+
+function FeaturedTrace() {
+  const project = projects.find((item) => item.traceHref);
+  if (!project) return null;
   return (
-    <div className="neural-graphic" aria-hidden="true">
-      <svg viewBox="0 0 440 440" fill="none">
-        <defs>
-          <radialGradient id="neural-glow">
-            <stop stopColor="#d7f459" stopOpacity=".55" />
-            <stop offset="1" stopColor="#d7f459" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="220" cy="220" r="215" fill="url(#neural-glow)" />
-        <g className="neural-orbit">
-          <ellipse
-            cx="220"
-            cy="220"
-            rx="195"
-            ry="71"
-            stroke="#1e241b"
-            strokeOpacity=".18"
-            transform="rotate(-35 220 220)"
-          />
-          <ellipse
-            cx="220"
-            cy="220"
-            rx="195"
-            ry="71"
-            stroke="#1e241b"
-            strokeOpacity=".18"
-            transform="rotate(35 220 220)"
-          />
-          {nodes.map((a, i) => (
-            <g key={i}>
-              {nodes
-                .slice(i + 1)
-                .map((b, j) =>
-                  Math.hypot(a.x - b.x, a.y - b.y) < 88 ? (
-                    <line
-                      key={j}
-                      x1={a.x}
-                      y1={a.y}
-                      x2={b.x}
-                      y2={b.y}
-                      stroke="#26301d"
-                      strokeOpacity=".21"
-                    />
-                  ) : null,
-                )}
-              <circle
-                cx={a.x}
-                cy={a.y}
-                r={i % 7 === 0 ? 5 : 2.5}
-                fill={i % 7 === 0 ? "#b4d833" : "#26301d"}
-              />
-            </g>
-          ))}
-        </g>
-        <circle cx="220" cy="220" r="31" fill="#1e241b" />
-        <path
-          d="M205 220h30m-15-15v30m-10-25 20 20m0-20-20 20"
-          stroke="#d7f459"
-          strokeWidth="2"
-        />
-      </svg>
-    </div>
+    <aside className="featured-trace" aria-label="Featured project">
+      <div className="trace-heading"><GitBranch size={16} /> Featured project</div>
+      <h2>{project.title}</h2>
+      <ol className="trace-tree">
+        {traceSteps.map(({ label, Icon }) => <li key={label}><Icon size={15} aria-hidden="true" />{label}</li>)}
+      </ol>
+      <a href={project.traceHref} target="_blank" rel="noopener noreferrer">
+        Explore the LangSmith trace <ArrowUpRight size={16} />
+      </a>
+    </aside>
   );
 }
 
@@ -169,9 +100,9 @@ function ProjectVisual({ index, traceHref }: { index: number; traceHref?: string
       <div className="project-visual tone-visual" aria-hidden="true">
         <div className="tone-sheet">
           <p>
-            Good words.
+            Email tone
             <br />
-            <em>Better connections.</em>
+            <em>Polisher</em>
           </p>
           <div className="tone-options">
             <span>Formal</span>
@@ -206,7 +137,7 @@ function ProjectVisual({ index, traceHref }: { index: number; traceHref?: string
             />
           ))}
           <span className="cluster-callout">
-            Find the patterns.
+            Customer clusters
             <ArrowUpRight size={15} />
           </span>
         </div>
@@ -251,12 +182,18 @@ export default function Portfolio() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className="site-header" onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          event.currentTarget.querySelector<HTMLButtonElement>(".menu-toggle")?.focus();
+        }
+      }}>
         <a href="#" className="wordmark" aria-label="Dipsan Bhattarai home">
-          dipsan<span>✳</span>
+          <span className="monogram" aria-hidden="true">db</span> Dipsan Bhattarai
         </a>
         <nav
           className={menuOpen ? "main-nav is-open" : "main-nav"}
+          id="main-nav"
           aria-label="Main navigation"
         >
           {links.map(([name, id]) => (
@@ -269,76 +206,35 @@ export default function Portfolio() {
             className="nav-contact"
             onClick={() => setMenuOpen(false)}
           >
-            Let’s talk <ArrowUpRight size={15} />
+            Contact <ArrowUpRight size={15} />
           </a>
         </nav>
         <button
           className="menu-toggle"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
+          aria-controls="main-nav"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
       </header>
       <main id="main">
-        <section className="hero wrap">
-          <div className="hero-meta">
-            <span>
-              MELBOURNE, AUSTRALIA <span className="tiny-star">✳</span>
-            </span>
-          </div>
-          <div className="hero-main">
-            <div className="hero-copy">
-              <div className="eyebrow">AI Engineer</div>
-              <h1>
-                Dipsan
-                <br />
-                <span className="applied">
-                  Bhattarai.
-                  <svg
-                    viewBox="0 0 500 20"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 13Q230-5 496 8" />
-                  </svg>
-                </span>
-              </h1>
-              <div className="hero-intro">
-                <span className="intro-line" />
-                <p>
-                  I turn complex data and ambitious ideas into AI systems that
-                  make everyday work a little smarter.
-                </p>
-              </div>
-              <a href="#experience" className="button button-dark">
-                Explore my experience <ArrowDown size={17} />
-              </a>
-            </div>
-            <div className="hero-art">
-              <NeuralGraphic />
+        <section className="hero wrap" aria-labelledby="profile-name">
+          <div className="hero-copy">
+            <div className="hero-meta"><span>AI Engineer</span><span>Melbourne, Australia</span></div>
+            <h1 id="profile-name">Dipsan<br />Bhattarai</h1>
+            <p>I build AI systems for retrieval, language modelling and multi-agent workflows. At PowerPlus Energy, I’m building an assistant that helps people navigate a 1,000-page battery installation manual.</p>
+            <div className="hero-actions">
+              <a href="#experience" className="primary-action">View experience <ArrowDown size={16} /></a>
+              <a href="https://linkedin.com/in/dipsanbhattarai" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
             </div>
           </div>
+          <FeaturedTrace />
         </section>
-        <div className="current-strip">
-          <div className="wrap">
-            <span className="eyebrow">CURRENTLY WORKING AT</span>
-            <p>
-              <strong>PowerPlus Energy</strong>
-              <span>as an AI Development Intern</span>
-            </p>
-            <span className="strip-date">NOV 2026 — PRESENT</span>
-          </div>
-        </div>
         <section id="experience" className="experience-section">
           <div className="wrap section">
-            <SectionHeading
-              number="01"
-              label="EXPERIENCE"
-              title="Professional experience"
-              text="Across energy, research, financial technology and business automation."
-            />
+            <SectionHeading title="Professional experience" />
             <div className="experience-list">
               {experienceGroups.map((group, i) => (
                 <details
@@ -347,7 +243,6 @@ export default function Portfolio() {
                   open={i === 0}
                 >
                   <summary>
-                    <span className="experience-index">0{i + 1}</span>
                     <div className="experience-company">
                       <h3>{group.company}</h3>
                       <span>
@@ -394,12 +289,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="projects" className="section wrap">
-          <SectionHeading
-            number="02"
-            label="PROJECTS"
-            title="Selected projects"
-            text="A few ways I connect AI, data and thoughtful engineering."
-          />
+          <SectionHeading title="Selected projects" />
           <div className="project-grid">
             {projects.map((project, i) => (
               <article key={project.title} className="project-card">
@@ -444,68 +334,9 @@ export default function Portfolio() {
             More on GitHub <ArrowUpRight size={16} />
           </a>
         </section>
-        <section id="about" className="section wrap about-section">
-          <div className="about-copy">
-            <div className="eyebrow">
-              <span>03</span> / ABOUT ME
-            </div>
-            <h2>
-              Technical by training.
-              <br />
-              <em>Curious by nature.</em>
-            </h2>
-            <p>
-              I’m a Computer Science graduate pursuing a Master of Applied
-              Artificial Intelligence (Professional) at Deakin University. With
-              nearly two years of hands-on experience across finance, research
-              and business automation, I bring analytical thinking and a
-              collaborative mindset to the things I build.
-            </p>
-            <p>
-              My research has explored LLM fine-tuning on edge devices,
-              privacy-preserving federated learning and multi-agent systems.
-              Today, I’m developing a RAG-powered assistant at PowerPlus Energy
-              to make battery installation knowledge easier to access.
-            </p>
-            <div className="about-links">
-              <a
-                href="https://linkedin.com/in/dipsanbhattarai"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn <ArrowUpRight size={15} />
-              </a>
-              <a
-                href="https://github.com/Dipsan49"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub <ArrowUpRight size={15} />
-              </a>
-              <a
-                href="https://scholar.google.com/citations?user=5qgtChEAAAAJ&hl=en&inst=7790070097503134188"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Google Scholar <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <div className="interest-tags">
-              <span>Deep Learning</span>
-              <span>NLP</span>
-              <span>Computer Vision</span>
-              <span>Edge AI</span>
-            </div>
-          </div>
-        </section>
         <section id="skills" className="toolkit-section">
           <div className="wrap section">
-            <SectionHeading
-              number="04"
-              label="SKILLS"
-              title="Technical toolkit"
-              text="Understand the problem. Choose the right tools. Make it work."
-            />
+            <SectionHeading title="Technical toolkit" />
             <div className="skills-grid">
               {Object.entries(skills).map(([name, items]) => (
                 <div className="skill-group" key={name}>
@@ -542,11 +373,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="education" className="section wrap">
-          <SectionHeading
-            number="05"
-            label="EDUCATION"
-            title="Education & learning"
-          />
+          <SectionHeading title="Education & learning" />
           <div className="education-grid">
             <article>
               <span className="eyebrow">EXPECTED COMPLETION · MAY 2027</span>
@@ -556,7 +383,7 @@ export default function Portfolio() {
                 Artificial Intelligence <span>(Professional)</span>
               </h3>
               <p className="school">
-                Deakin University <ArrowUpRight size={17} />
+                Deakin University
               </p>
               <span className="location">Waurn Ponds, Geelong, VIC</span>
               <p className="coursework">
@@ -572,7 +399,7 @@ export default function Portfolio() {
                 Computer Science and Engineering
               </h3>
               <p className="school">
-                Vellore Institute of Technology <ArrowUpRight size={17} />
+                Vellore Institute of Technology
               </p>
               <span className="location">Vellore, India · CGPA 8.45 / 10</span>
               <p className="coursework">
@@ -599,12 +426,7 @@ export default function Portfolio() {
         </section>
         <section id="volunteering" className="volunteer-section">
           <div className="wrap section">
-            <SectionHeading
-              number="06"
-              label="VOLUNTEERING"
-              title="Volunteering & community"
-              text="Good work also means showing up for people."
-            />
+            <SectionHeading title="Volunteering & community" />
             <div className="volunteer-grid">
               {volunteerExperiences.map((exp) => (
                 <article key={exp.company}>
@@ -630,23 +452,7 @@ export default function Portfolio() {
         </section>
         <section id="contact" className="contact-section">
           <div className="wrap">
-            <div className="contact-top">
-              <span className="eyebrow">
-                HAVE AN INTERESTING PROBLEM OR IDEA?
-              </span>
-              <span>
-                <i className="status-dot" /> LET’S CONNECT
-              </span>
-            </div>
-            <h2>
-              Great things start
-              <br />
-              with a{" "}
-              <a href="mailto:dipsanbhattarai7@gmail.com">
-                conversation.
-                <ArrowUpRight />
-              </a>
-            </h2>
+            <h2>Contact</h2>
             <div className="contact-bottom">
               <div className="email-row">
                 <a href="mailto:dipsanbhattarai7@gmail.com">
@@ -701,7 +507,7 @@ export default function Portfolio() {
       </main>
       <footer className="site-footer wrap">
         <a className="wordmark" href="#">
-          dipsan<span>✳</span>
+          <span className="monogram" aria-hidden="true">db</span> Dipsan Bhattarai
         </a>
         <span>© {new Date().getFullYear()} Dipsan Bhattarai</span>
         <a href="#">
