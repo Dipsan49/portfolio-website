@@ -195,7 +195,7 @@ export default function Portfolio() {
           <div className="hero-copy">
             <div className="hero-meta"><span>AI Engineer</span><span>Melbourne, Australia</span></div>
             <h1 id="profile-name">Dipsan Bhattarai</h1>
-            <p>I build AI systems for retrieval, language modelling and multi-agent workflows. I’m currently an AI Development Intern at PowerPlus Energy.</p>
+            <p>I’m a master’s student in Applied AI at Deakin University, building AI assistants to explore how agents find information and work together.</p>
             <div className="hero-actions">
               <a href="#experience" className="primary-action">View experience <ArrowDown size={16} /></a>
               <a href="https://linkedin.com/in/dipsanbhattarai" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
